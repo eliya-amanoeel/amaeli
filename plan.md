@@ -176,10 +176,13 @@ The new site and the new `Caddyfile` go live together.
 - [x] The old addresses are not used anywhere else, or are kept: the pictures and the icon stay where they were, and
       only `/fonts/` goes, which only the old pages used. The homelab's visitor statistics know the new addresses
 - [x] The steps and the way back written in `deploy/README.md`, and rehearsed in Docker
-- [ ] On the server: the site and the `Caddyfile` backed up, and the new `Caddyfile` validated there
+- [x] On the server: the site and the `Caddyfile` backed up, and the new `Caddyfile` validated there
+- [x] `deploy.yml` unpacks each build in an empty folder. Before, files from earlier builds stayed on the server, back
+      to IIS's `web.config`
 - [ ] The date on the privacy page is the day of the deploy, in both languages
 - [ ] Build & Deploy started by Eliya, the new `Caddyfile` in place right after, and the live site checked
-- [ ] When the new site has proved itself: the backups on the server removed, and that section of `deploy/README.md`
+- [ ] When the new site has proved itself: the backups on the server and the runner's old `dist` folder removed, and that
+      section of `deploy/README.md`
 
 ### 7. Search engines
 

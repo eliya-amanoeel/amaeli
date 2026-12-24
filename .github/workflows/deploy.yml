@@ -40,7 +40,8 @@ jobs:
           path: site/dist/
           retention-days: 7
 
-  # The amaeli container. Only copies files: no Node, no npm.
+  # The amaeli container. Only copies files: no Node, no npm. The build is unpacked in the runner's temporary folder,
+  # which is emptied for every job: in the usual work folder, files from earlier builds stay and are copied again.
   deploy-linux:
     needs: build
     runs-on: [self-hosted, linux]
@@ -48,5 +49,5 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: site
-          path: build
-      - run: rsync -a --delete build/ /var/www/amaeli/
+          path: ${{ runner.temp }}/site
+      - run: rsync -a --delete "$RUNNER_TEMP/site/" /var/www/amaeli/
