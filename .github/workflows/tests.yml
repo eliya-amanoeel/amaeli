@@ -1,0 +1,25 @@
+# Checks that the site builds, on every push to main and every pull request. The page tests come with the move to Astro
+# (plan.md, step 4). Dependabot's pull requests live on branches of their own, so only main's pushes are taken, or they
+# would be checked twice.
+# Only on GitHub's own machines: the repo is public, so a pull request must never reach the self-hosted runner.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build

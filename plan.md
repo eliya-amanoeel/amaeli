@@ -1,7 +1,8 @@
 # amaeli: plan
 
-**Status (2026-12-24):** step 1 is done. In step 2 the simple privacy page is built and approved by Eliya, and waits for
-the deploy. Each step waits for Eliya's go. The findings describe amaeli as it was before the work.
+**Status (2026-12-24):** step 1 is done. The simple privacy page from step 2 is live since 2026-12-24, and the homelab
+repo is to be told. Step 3 is built, apart from the settings on GitHub, which come after the push. Each step waits for
+Eliya's go. The findings describe amaeli as it was before the work.
 
 amaeli gets what voltio and solidev already have: a privacy text, Dependabot, tests, a move to Astro, a clean structure
 and housekeeping. The findings come from comparing the three repos and asking the live site for its headers on
@@ -105,16 +106,17 @@ current `Caddyfile` serves it as it is, tried in Docker.
 - [x] "Privacy" and "Integritet" beside the name in the footer
 - [x] Language and theme saved only when the visitor switches them, as the text says. The README's line about the
       language changes with it
-- [ ] Build & Deploy started by Eliya, before step 3, and the live site checked. The pages carry that day's date
+- [x] Build & Deploy started by Eliya, before step 3, and the live site checked (2026-12-24). The pages carry that
+      day's date
 - [ ] The homelab repo told that the page is live. If Umami is removed after its month of trial, the sentences about it
       and the country go too
 
 ### 3. Packages and Dependabot
 
-- [ ] The 2 vulnerable packages updated
-- [ ] `tests.yml` on every pull request and every push to main, only on GitHub's own machines, since the repo is public.
+- [x] The 2 vulnerable packages updated
+- [x] `tests.yml` on every pull request and every push to main, only on GitHub's own machines, since the repo is public.
       Until the page tests exist it only builds the site
-- [ ] `dependabot.yml` for GitHub Actions. The weekly npm updates start with Astro, so that no pull requests come for
+- [x] `dependabot.yml` for GitHub Actions. The weekly npm updates start with Astro, so that no pull requests come for
       packages that are about to go
 - [ ] After the push, by Eliya: alerts and security updates switched on in the repo's settings on GitHub
 

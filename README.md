@@ -45,6 +45,8 @@ Text is kept in `src/i18n`, so English and Swedish are edited side by side. Tags
 
 The **Build & Deploy** GitHub Actions workflow is started manually. It builds the site on a GitHub-hosted runner, then copies the output to a [Caddy](https://caddyserver.com) web server running in a Proxmox container. HTTPS is handled in front of that server. See [`deploy/`](deploy/) for the server configuration.
 
+Every pull request and every push to main is built on GitHub, to see that it works. Dependabot opens pull requests for new versions of the GitHub Actions once a week. Merging changes nothing for visitors until the next deploy.
+
 ## License
 
 Released under the [MIT License](LICENSE).

@@ -1,0 +1,13 @@
+# Dependabot: a pull request for each new version, once a week (homelab ADR 0022, HL-128; the pattern of solidev and
+# voltio). The build runs on every pull request (workflows/tests.yml). Merging is the approval; visitors get it at the
+# next Build & Deploy. Security fixes do not wait for the week: Dependabot's security updates are switched on in the
+# repo's settings, and bring a pull request as soon as an alert has a fix.
+# npm is added with the move to Astro (plan.md, step 4), which replaces most of the packages.
+version: 2
+updates:
+  # The workflows name each action by its major version (@v7), so only a new major version brings a pull request, and
+  # there is nothing small to group.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
