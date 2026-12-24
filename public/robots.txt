@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://amaeli.se/sitemap.xml

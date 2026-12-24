@@ -1,0 +1,39 @@
+---
+// The privacy page: in short, then one part per question.
+import type { CollectionEntry } from 'astro:content';
+import LinkedText from '../components/linked-text.astro';
+import type { PageData } from '../lib/pages';
+
+interface Props {
+  page: PageData<'privacy'>;
+  details: CollectionEntry<'details'>['data'];
+}
+
+const { page, details } = Astro.props;
+const email = { label: details.email, href: `mailto:${details.email}` };
+---
+<div class="privacy wrap">
+  <h1 class="title">{page.heading}</h1>
+  <p><strong>{page.summary.lead}</strong> {page.summary.text}</p>
+  {page.points.map(({ title, texts }) => (
+    <>
+      <h2>{title}</h2>
+      {texts.map((text) => <p><LinkedText text={text} links={{ email }} /></p>)}
+    </>
+  ))}
+  <p class="updated">{page.updated}</p>
+</div>
+
+<style>
+  .privacy { padding-block: 120px 80px; color: var(--muted); line-height: 1.7; }
+  .title { margin-bottom: 16px; color: var(--fg); }
+  h2 { margin: 40px 0 8px; color: var(--fg); font-size: 22px; font-weight: 500; line-height: 1.3; break-after: avoid; }
+  p { max-width: 600px; margin-bottom: 16px; }
+  strong { color: var(--fg); font-weight: 500; }
+  p :global(a) { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .updated { margin: 40px 0 0; font-size: 13px; }
+
+  @media print {
+    .privacy { padding-block: 64px 0; }
+  }
+</style>

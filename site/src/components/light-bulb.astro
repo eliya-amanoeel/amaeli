@@ -1,0 +1,82 @@
+---
+// The light bulb switches between light and dark. It is lit in light mode. The choice is saved in the visitor's browser,
+// where scripts/theme.js reads it, and only when the visitor presses the bulb (the privacy page says so).
+interface Props {
+  labels: { toDark: string; toLight: string };
+}
+
+const { labels } = Astro.props;
+---
+<button class="bulb" type="button">
+  <span class="label when-light">{labels.toDark}</span>
+  <span class="label when-dark">{labels.toLight}</span>
+  <svg width="18" height="47" viewBox="0 0 18 47" fill="none" stroke="currentColor" aria-hidden="true">
+    <line class="cord" x1="9" y1="0" x2="9" y2="14" stroke-width="1.5" stroke-dasharray="1.5 1.5"></line>
+    <rect class="cap" x="4" y="14" width="10" height="9" rx="1" fill="currentColor" stroke-width="1"></rect>
+    <line class="groove" x1="4.5" y1="17.5" x2="13.5" y2="17.5" stroke-width="0.75"></line>
+    <line class="groove" x1="4.5" y1="20.5" x2="13.5" y2="20.5" stroke-width="0.75"></line>
+    <path class="glass" fill="currentColor" stroke-width="1.1"
+      d="M4 23C0 24 0 28 0 32C0 39 4 45 9 46C14 45 18 39 18 32C18 28 18 24 14 23Z"></path>
+    <line class="filament" x1="9" y1="23" x2="9" y2="27" stroke-width="0.9" stroke-linecap="round"></line>
+    <path class="filament coil" stroke-linecap="round"
+      d="M9 27C12.5 27 12.5 29 9 29C5.5 29 5.5 31 9 31C12.5 31 12.5 33 9 33C5.5 33 5.5 35 9 35C12.5 35 12.5 37 9 37C5.5 37 5.5 39 9 39C12.5 39 12.5 41 9 41C5.5 41 5.5 43 9 43"></path>
+  </svg>
+</button>
+
+<script>
+  const bulb = document.querySelector('.bulb')!;
+  const drawing = bulb.querySelector('svg')!;
+
+  // It swings after a pull: a spring let go 3px down (tension 260, friction 9), drawn 60 times a second.
+  const swing = Array.from({ length: 73 }, (_, i) => {
+    const t = i / 60;
+    const y = 3 * Math.exp(-4.5 * t) * (Math.cos(15.48 * t) + (4.5 / 15.48) * Math.sin(15.48 * t));
+    return { transform: `translateY(${y.toFixed(3)}px)` };
+  });
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  bulb.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    if (!still.matches) drawing.animate(swing, 1200);
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  });
+</script>
+
+<style>
+  .bulb {
+    align-self: flex-start;
+    margin-bottom: 6px; /* it hangs from the top of the screen, higher than the other controls */
+    padding: 0 2px;
+    line-height: 0;
+    color: var(--fg);
+    transition: color 350ms ease;
+  }
+  :global(.dark) .bulb { color: var(--muted); }
+
+  /* It needs scripts. */
+  :global(html:not(.js)) .bulb { visibility: hidden; }
+
+  /* Its name for screen readers: what a press does now. */
+  .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :global(.dark) .when-light,
+  :global(html:not(.dark)) .when-dark { display: none; }
+
+  svg {
+    filter: drop-shadow(0 0 6px rgba(255, 200, 40, 1)) drop-shadow(0 0 12px rgba(255, 180, 20, 0.8));
+    transition: filter 400ms ease;
+  }
+  .cord { stroke-opacity: 0.7; }
+  .cap { fill-opacity: 0.5; stroke-opacity: 0.8; }
+  .groove { stroke-opacity: 0.2; }
+  .glass { fill-opacity: 0.1; stroke-opacity: 0.75; transition: fill-opacity 400ms ease, stroke-opacity 400ms ease; }
+  .filament { stroke-opacity: 0.95; transition: stroke-opacity 400ms ease; }
+  .coil { stroke-width: 1.4; }
+
+  :global(.dark) svg { filter: none; }
+  :global(.dark) .cord { stroke-opacity: 0.6; }
+  :global(.dark) .cap { fill-opacity: 0.25; stroke-opacity: 0.7; }
+  :global(.dark) .groove { stroke-opacity: 0.18; }
+  :global(.dark) .glass { fill-opacity: 0; stroke-opacity: 0.65; }
+  :global(.dark) .filament { stroke-opacity: 0.55; }
+  :global(.dark) .coil { stroke-width: 1; }
+</style>

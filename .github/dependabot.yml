@@ -1,10 +1,26 @@
 # Dependabot: a pull request for each new version, once a week (homelab ADR 0022, HL-128; the pattern of solidev and
-# voltio). The build runs on every pull request (workflows/tests.yml). Merging is the approval; visitors get it at the
-# next Build & Deploy. Security fixes do not wait for the week: Dependabot's security updates are switched on in the
-# repo's settings, and bring a pull request as soon as an alert has a fix.
-# npm is added with the move to Astro (plan.md, step 4), which replaces most of the packages.
+# voltio). Small updates (minor and patch) come together; a new major version comes on its own, since that is the kind
+# that breaks things. The tests run on every pull request (workflows/tests.yml). Merging is the approval; visitors get
+# it at the next Build & Deploy. Security fixes do not wait for the week: Dependabot's security updates are switched on
+# in the repo's settings, and bring a pull request as soon as an alert has a fix.
 version: 2
 updates:
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        update-types: [minor, patch]
+    ignore:
+      # As in solidev and voltio: Node's types follow the Node version in site/.nvmrc, which is changed by hand.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # As in solidev and voltio: TypeScript 7 waits until Astro's checker (@astrojs/check) accepts it; 0.9.12 accepts 5
+      # and 6.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+
   # The workflows name each action by its major version (@v7), so only a new major version brings a pull request, and
   # there is nothing small to group.
   - package-ecosystem: github-actions

@@ -1,0 +1,43 @@
+---
+// One assignment or project: what is put inside it (its name and role), its text, its links and its tags.
+import type { CollectionEntry } from 'astro:content';
+import Tags from './tags.astro';
+
+interface Props {
+  id?: string;
+  project: CollectionEntry<'details'>['data']['work'][number];
+  text: string;
+  source: string; // the word before a link to source code
+}
+
+const { id, project, text, source } = Astro.props;
+const { live, source: code } = project.links ?? {};
+const links = [...(live ? [{ before: '', url: live }] : []), ...(code ? [{ before: `${source}: `, url: code }] : [])];
+---
+<div id={id} class="project">
+  <slot />
+  <p class="text">{text}</p>
+  {links.length > 0 && (
+    <p class="links">
+      {links.map(({ before, url }, i) => (
+        <>
+          {`${i > 0 ? ' · ' : ''}${before}`}
+          <a href={url} target="_blank" rel="noopener noreferrer">{url.replace('https://', '')} ↗</a>
+        </>
+      ))}
+    </p>
+  )}
+  <Tags tags={project.tags} />
+</div>
+
+<style>
+  .project { padding: 32px 16px; transition: background-color 150ms ease; break-inside: avoid; }
+  .project:hover { background-color: var(--card-hover); }
+  .project:not(:last-child) { border-bottom: 1px solid var(--border); }
+
+  .text { max-width: 600px; margin-bottom: 20px; color: var(--muted); line-height: 1.7; }
+
+  .links { margin-bottom: 20px; color: var(--muted); font-family: var(--font-mono); font-size: 13px; }
+  a { color: var(--fg); transition: color 150ms ease; }
+  a:hover { color: var(--blue); }
+</style>

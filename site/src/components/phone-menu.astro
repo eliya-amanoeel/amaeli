@@ -1,0 +1,106 @@
+---
+// The CV's menu where there is no room for it at the side: it fills the screen. A <dialog>, which keeps the keyboard
+// inside, closes with Escape and gives the place on the page back by itself.
+import type { CollectionEntry } from 'astro:content';
+import { numberOf, sections } from '../lib/sections';
+
+interface Props {
+  site: CollectionEntry<'site'>['data'];
+}
+
+const { menu } = Astro.props.site;
+---
+<dialog class="phone-menu no-print" aria-label={menu.phone}>
+  <button class="control close" type="button" aria-label={menu.close}>[ × ]</button>
+  <nav aria-label={menu.phone}>
+    <span class="index" aria-hidden="true">// index</span>
+    {sections.map((section) => (
+      <a href={`#${section}`}>
+        <span class="number" aria-hidden="true">{numberOf(section)}</span>{menu.sections[section]}
+      </a>
+    ))}
+  </nav>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('.phone-menu')!;
+  const isDialog = 'showModal' in menu; // not in iPhones before iOS 15.4, where it is only shown and hidden
+
+  document.querySelector('.menu-button')!.addEventListener('click', () => {
+    if (isDialog) menu.showModal();
+    else (menu as HTMLElement).setAttribute('open', '');
+    document.documentElement.classList.add('menu-open');
+  });
+
+  function closed() {
+    menu.classList.remove('closing');
+    document.documentElement.classList.remove('menu-open');
+  }
+
+  // It fades out before it closes. A link in it leads to its section meanwhile.
+  function close() {
+    menu.classList.add('closing');
+    const fade = menu.getAnimations?.().find((animation) => (animation as CSSAnimation).animationName);
+    const end = () => {
+      if (isDialog) menu.close();
+      else (menu as HTMLElement).removeAttribute('open');
+      closed();
+    };
+    if (fade) fade.finished.then(end, end);
+    else end();
+  }
+
+  menu.addEventListener('close', closed); // with Escape
+  menu.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a, .close')) close();
+  });
+</script>
+
+<style>
+  .phone-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 64px 24px 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: none;
+    background-color: var(--bg);
+    font-family: var(--font-mono);
+  }
+  .phone-menu[open] { display: flex; animation: appear 200ms ease; }
+  .phone-menu.closing { animation: disappear 200ms ease forwards; }
+
+  /* The page behind stays where it is. */
+  :global(.menu-open) { overflow: hidden; }
+
+  /* Stays in the corner when the list is longer than the screen. */
+  .close { position: fixed; top: 16px; right: 20px; }
+
+  /* Centred with margins: they give way when the list is longer than the screen, so its top can still be reached. */
+  nav { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex-shrink: 0; margin: auto; }
+
+  .index { margin-bottom: 20px; color: var(--index); font-size: 11px; letter-spacing: 0.05em; }
+
+  a {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 8px 0;
+    color: var(--muted);
+    font-size: 22px;
+    letter-spacing: 0.02em;
+    transition: color 150ms ease;
+  }
+  a:hover { color: var(--fg); }
+  .number { min-width: 20px; color: var(--subtle); font-size: 12px; }
+
+  @keyframes appear { from { opacity: 0; } }
+  @keyframes disappear { to { opacity: 0; } }
+</style>

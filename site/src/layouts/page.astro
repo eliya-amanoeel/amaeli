@@ -1,0 +1,28 @@
+---
+// One page from src/content/pages/: what every page shares (base.astro) around the template its page file names.
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { langOf, urlOf } from '../lib/links';
+import Home from '../templates/home.astro';
+import NotFound from '../templates/not-found.astro';
+import Privacy from '../templates/privacy.astro';
+import Base from './base.astro';
+
+interface Props {
+  page: CollectionEntry<'pages'>;
+}
+
+const { page } = Astro.props;
+const lang = langOf(page.id);
+const site = await getEntry('site', lang);
+const details = await getEntry('details', 'eliya');
+if (!site || !details) throw new Error(`Missing site text for "${lang}" or details.yaml`);
+
+const pages = await getCollection('pages');
+const translation = pages.find((p) => p.data.key === page.data.key && langOf(p.id) !== lang);
+if (!translation) throw new Error(`No page with the key "${page.data.key}" in the other language than ${page.id}.md`);
+---
+<Base lang={lang} page={page.data} site={site.data} details={details.data} otherHref={urlOf(translation.id)}>
+  {page.data.template === 'home' && <Home page={page.data} details={details.data} />}
+  {page.data.template === 'privacy' && <Privacy page={page.data} details={details.data} />}
+  {page.data.template === 'not-found' && <NotFound lang={lang} page={page.data} />}
+</Base>

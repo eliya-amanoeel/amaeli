@@ -1,0 +1,11 @@
+---
+// The page for an address that does not exist. Only a route with this name becomes the file 404.html, which the web
+// server shows then; [...path].astro builds folders.
+import { getEntry } from 'astro:content';
+import Page from '../layouts/page.astro';
+import { NOT_FOUND } from '../lib/links';
+
+const page = await getEntry('pages', NOT_FOUND);
+if (!page) throw new Error(`Missing pages/${NOT_FOUND}.md`);
+---
+<Page page={page} />

@@ -1,8 +1,9 @@
 # amaeli: plan
 
 **Status (2026-12-24):** step 1 is done. The simple privacy page from step 2 is live since 2026-12-24, and the homelab
-repo is to be told. Step 3 is done. Step 4 is next, and nothing is left to decide before it. Each step waits for
-Eliya's go. The findings describe amaeli as it was before the work.
+repo is to be told. Step 3 is done. Step 4, the move to Astro, is done on the branch `astro` and approved by Eliya.
+Step 5, housekeeping and the merge, is next. Each step waits for Eliya's go. The findings describe amaeli as it was
+before the work.
 
 amaeli gets what voltio and solidev already have: a privacy text, Dependabot, tests, a move to Astro, a clean structure
 and housekeeping. The findings come from comparing the three repos and asking the live site for its headers on
@@ -134,33 +135,33 @@ current `Caddyfile` serves it as it is, tried in Docker.
 Before the branch:
 
 - [x] The colours decided (Eliya, 2026-12-24), see "How"
-- [ ] "Before" screenshots: desktop and phone, light and dark, both languages, and print
+- [x] "Before" screenshots: desktop and phone, light and dark, both languages, and print
 
 The site, in `site/` from the start:
 
-- [ ] The Astro project, with the layout, the menus, the footer, the fonts and the styles in CSS files
-- [ ] The page in both languages, with links between them for search engines
-- [ ] Everything under "Must survive"
-- [ ] The language is no longer saved: the address says it. The privacy text's sentence about saved choices changes with
+- [x] The Astro project, with the layout, the menus, the footer, the fonts and the styles in CSS files
+- [x] The page in both languages, with links between them for search engines
+- [x] Everything under "Must survive"
+- [x] The language is no longer saved: the address says it. The privacy text's sentence about saved choices changes with
       it, in both languages, and so does its date
-- [ ] The privacy pages from step 2, at the same addresses, and a 404 page in both languages
-- [ ] The sitemap and `robots.txt` made by the build
-- [ ] The accessibility findings
-- [ ] React, react-spring and Tailwind gone, and the unused files with them
+- [x] The privacy pages from step 2, at the same addresses, and a 404 page in both languages
+- [x] The sitemap and `robots.txt` made by the build
+- [x] The accessibility findings
+- [x] React, react-spring and Tailwind gone, and the unused files with them
 
 Tests and server, built along with the pages:
 
-- [ ] Page tests as in voltio, in Chromium, WebKit and Firefox, desktop and phone: accessibility (axe), broken links,
+- [x] Page tests as in voltio, in Chromium, WebKit and Firefox, desktop and phone: accessibility (axe), broken links,
       requests to other companies, cookies, sideways scrolling, titles and language links
-- [ ] Tests for the light bulb, the phone menu, what is saved in the browser, and the text without JavaScript
-- [ ] `deploy/Caddyfile`: the `Content-Security-Policy`, a year's cache only for files with a hash, and the 404 pages,
+- [x] Tests for the light bulb, the phone menu, what is saved in the browser, and the text without JavaScript
+- [x] `deploy/Caddyfile`: the `Content-Security-Policy`, a year's cache only for files with a hash, and the 404 pages,
       which no browser keeps for a year
-- [ ] `tests.yml` runs the page tests, and Build & Deploy runs them before it builds
-- [ ] `dependabot.yml` gets npm, in `site/`
+- [x] `tests.yml` runs the page tests, and Build & Deploy runs them before it builds
+- [x] `dependabot.yml` gets npm, in `site/`
 
 Eliya looks at it:
 
-- [ ] Every page compared with the "before" screenshots, and the site in a local preview
+- [x] Every page compared with the "before" screenshots, and the site in a local preview
 
 ### 5. Housekeeping and merge
 

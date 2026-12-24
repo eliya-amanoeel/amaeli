@@ -1,0 +1,98 @@
+# Facts that are the same in both languages, used wherever a page shows them. The text to an `id` is in each language's
+# pages/<lang>/index.md, under the same id. The lists are shown in this order.
+eliya:
+  name: Eliya Amanoeel
+  email: eliya.amanoeel@gmail.com
+  phone: +46 70-206 89 08
+  profiles:
+    - { name: LinkedIn, url: 'https://www.linkedin.com/in/eliya-amanoeel/' }
+    - { name: GitHub, url: 'https://github.com/eliya-amanoeel' }
+
+  # The tags at the top.
+  keySkills: [
+    C#, .NET, Blazor, Azure, Claude Code, Azure DevOps, Angular, React, PowerShell, SharePoint, Linux, Proxmox VE,
+    Docker, GitHub Actions
+  ]
+
+  # An assignment is here or under experience, never in both.
+  work:
+    - id: forsvarsmakten-inventeringsportalen
+      name: Försvarsmakten — Inventeringsportalen
+      tags: [
+        Claude, C#, .NET 10, Blazor, EF Core, SQL Server, Clean Architecture, Active Directory, Azure DevOps,
+        Playwright
+      ]
+    - id: akerogarden
+      name: Åkerögården — Booking & Admin System
+      links: { live: 'https://akerogarden.se', source: 'https://github.com/eliya-amanoeel/akerogarden' }
+      tags: [
+        Claude Code, C#, .NET 10, Blazor, EF Core, PostgreSQL, Azure, Bicep, Azure DevOps, Playwright
+      ]
+    - id: forsvarsmakten-fullstack
+      name: Försvarsmakten — Mitt Försvarsmakten
+      tags: [C#, .NET, Angular, MVC, Playwright, Azure DevOps, Git]
+    - id: trafikverket
+      name: Trafikverket
+      tags: [C#, .NET Framework, WinForms, CSOM, XML, PowerShell, TFS, SharePoint]
+    - id: receptkontroll
+      name: ReceptKontroll — IVO
+      tags: [C#, .NET, BizTalk, PowerShell, JavaScript, TFS, SharePoint 2007]
+
+  experience:
+    - { id: forsvarsmakten, name: Försvarsmakten · CAG Arete }
+    - { id: stockholms-stad, name: Stockholms stad · CGI Sverige }
+    - { id: skatteverket, name: Skatteverket · CGI Sverige }
+    - { id: valmyndigheten, name: Valmyndigheten · CGI Sverige }
+    - { id: ccp, name: CGI Collaboration Platform (CCP) · CGI Sverige }
+    - { id: ivo, name: IVO — Inspektionen för vård och omsorg · CGI Sverige }
+    - { id: alecta, name: Alecta · CGI Sverige }
+    - { id: cybercom, name: Cybercom }
+
+  projects:
+    - id: marnarsay
+      name: kor.marnarsay.se
+      links: { live: 'https://kor.marnarsay.se' }
+      tags: [Blazor, C#, .NET, Figma, GitHub Copilot]
+    - id: voltio
+      name: voltioel.se
+      links: { live: 'https://voltioel.se', source: 'https://github.com/eliya-amanoeel/voltio' }
+      tags: [Astro, Figma, GitHub Copilot, Claude Code]
+    - id: homerack
+      name: homerack
+      links: { source: 'https://github.com/eliya-amanoeel/homerack' }
+      tags: [
+        Proxmox VE, Linux, Raspberry Pi, Pi-hole, WireGuard, Docker, Caddy, Bash, GitHub Actions, Claude Code
+      ]
+
+  school: Nackademin Yrkeshögskola
+  certificates:
+    - Core Solutions of Microsoft SharePoint Server 2013 (70-331)
+    - Programming in HTML5 with JavaScript and CSS3 (70-480)
+
+  employment:
+    - { id: cag, name: CAG Arete AB }
+    - { id: cgi, name: CGI Sverige AB }
+
+  skills:
+    - id: ai
+      tags: [OpenAI API, Claude, Claude Code, GitHub Copilot, Prompt Engineering]
+    - id: platforms
+      tags: [
+        Microsoft 365, Azure, Active Directory, Linux, Proxmox VE, Blazor, Angular, WinForms, SQL Server, PostgreSQL,
+        EF Core, SharePoint SE, SharePoint Online, SharePoint 2016, SharePoint 2013, SharePoint 2010, SharePoint 2007
+      ]
+    - id: languages
+      tags: [
+        C#, .NET, ASP.NET, MVC, CSOM, JSOM, PowerShell, JavaScript, SQL, HTML, CSS, React, XML, Bash
+      ]
+    - id: tools
+      tags: [
+        Azure DevOps, Bicep, IaC, Redis, Visual Studio, VS Code, Figma, TFS, Git, GitHub Actions, Docker, Caddy,
+        Pi-hole, WireGuard, BizTalk, DocAve
+      ]
+    - id: practices
+      tags: [
+        Clean Architecture, TDD, xUnit, SpecFlow, Playwright, E2E Testing, Integration Testing,
+        GDPR / Data Protection, Accessibility (WCAG), REST APIs, CI/CD, Scrum, Agile, Networking, Self-Hosting,
+        Decision Records (ADR)
+      ]

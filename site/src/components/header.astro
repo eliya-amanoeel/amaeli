@@ -1,0 +1,100 @@
+---
+// The header stays at the top of the page: the logo, the light bulb, the link to the page in the other language and, on
+// the CV, the button that opens the phone's menu.
+import type { CollectionEntry } from 'astro:content';
+import { href, type Lang } from '../lib/links';
+import LanguageLink from './language-link.astro';
+import LightBulb from './light-bulb.astro';
+
+interface Props {
+  lang: Lang;
+  site: CollectionEntry<'site'>['data'];
+  otherHref: string;
+  isHome: boolean;
+}
+
+const { lang, site, otherHref, isHome } = Astro.props;
+---
+<header class="header no-print">
+  <div class="inner">
+    <a class="logo" href={isHome ? '#' : href(lang, 'index')} aria-label={`EA, ${site.home}`}>
+      <span class="prompt">&gt;_</span><span>EA</span>
+    </a>
+    <div class="controls">
+      <LightBulb labels={site.theme} />
+      <LanguageLink lang={lang} otherHref={otherHref} otherName={site.otherLanguage} />
+      {isHome && (
+        <button class="control menu-button" type="button" aria-label={site.menu.open} aria-haspopup="dialog">
+          {site.menu.button}
+        </button>
+      )}
+    </div>
+  </div>
+</header>
+
+<script>
+  // The header gets its background and line once the page is scrolled.
+  const header = document.querySelector('.header')!;
+  const mark = () => header.classList.toggle('scrolled', scrollY > 10);
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    background-color: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color 150ms ease, backdrop-filter 150ms ease, background-color 200ms ease;
+  }
+  .header.scrolled {
+    background-color: var(--bar);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-color: var(--border);
+  }
+
+  .inner {
+    max-width: 720px;
+    height: 56px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    animation: glitch 8s infinite;
+  }
+  .prompt { color: var(--subtle); }
+
+  .controls { display: flex; align-items: center; gap: 16px; }
+
+  /* Only where there is no room for the menu at the side, and only where scripts work. */
+  .menu-button { display: none; }
+  @media (max-width: 1079px) {
+    :global(.js) .menu-button { display: block; }
+  }
+
+  @media (max-width: 640px) {
+    .inner { padding: 0 20px; }
+  }
+
+  @keyframes glitch {
+    0%, 95% { transform: none; opacity: 1; }
+    95.5% { transform: translateX(-2px) skewX(-3deg); opacity: 0.8; }
+    96% { transform: translateX(2px) skewX(2deg); opacity: 0.9; }
+    96.5% { transform: translateX(-1px) skewX(-1deg); opacity: 0.75; }
+    97%, 100% { transform: none; opacity: 1; }
+  }
+</style>

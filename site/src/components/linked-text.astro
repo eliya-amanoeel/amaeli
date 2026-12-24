@@ -1,0 +1,15 @@
+---
+// Text with links in it: `{email}` in the text becomes the link of that name. A name without a link stops the build.
+interface Props {
+  text: string;
+  links: Record<string, { label: string; href: string }>;
+}
+
+const { text, links } = Astro.props;
+const parts = text.split(/\{(\w+)\}/).map((part, i) => {
+  if (i % 2 === 0) return { text: part };
+  if (!links[part]) throw new Error(`Unknown link {${part}} in "${text}"`);
+  return { link: links[part] };
+});
+---
+{parts.map(({ text, link }) => (link ? <a href={link.href}>{link.label}</a> : text))}

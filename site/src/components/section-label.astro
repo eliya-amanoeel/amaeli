@@ -1,0 +1,24 @@
+---
+// A section's number and name, such as "02 / SELECTED WORK".
+import { numberOf, type Section } from '../lib/sections';
+
+interface Props {
+  section: Section;
+  label: string;
+}
+
+const { section, label } = Astro.props;
+---
+<h2>{numberOf(section)} / {label}</h2>
+
+<style>
+  h2 {
+    margin-bottom: 32px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    break-after: avoid;
+  }
+</style>

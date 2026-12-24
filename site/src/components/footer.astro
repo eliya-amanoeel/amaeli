@@ -1,0 +1,43 @@
+---
+// The footer stays at the bottom of the screen: the name and the link to the privacy page.
+import type { CollectionEntry } from 'astro:content';
+import { href, type Lang } from '../lib/links';
+
+interface Props {
+  lang: Lang;
+  site: CollectionEntry<'site'>['data'];
+  details: CollectionEntry<'details'>['data'];
+}
+
+const { lang, site, details } = Astro.props;
+const { privacy } = site.footer;
+const link = href(lang, privacy.page);
+---
+<footer class="footer no-print">
+  <span>
+    © {new Date().getFullYear()} {details.name} · <a href={link} aria-current={link === Astro.url.pathname ? 'page' : undefined}>{privacy.label}</a>
+  </span>
+</footer>
+
+<style>
+  .footer {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    height: 40px;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid var(--border-strong);
+    background-color: var(--bar);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+  a { display: inline-block; padding: 6px 0; transition: color 150ms ease; }
+  a:hover { color: var(--fg); }
+</style>

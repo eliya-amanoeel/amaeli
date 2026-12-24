@@ -1,0 +1,24 @@
+---
+// The page for an address that does not exist, with a link home.
+import { href, type Lang } from '../lib/links';
+import type { PageData } from '../lib/pages';
+
+interface Props {
+  lang: Lang;
+  page: PageData<'not-found'>;
+}
+
+const { lang, page } = Astro.props;
+---
+<div class="not-found wrap">
+  <h1 class="title">{page.heading}</h1>
+  <p>{page.text}</p>
+  <p><a href={href(lang, page.link.page)}>{page.link.label}</a></p>
+</div>
+
+<style>
+  .not-found { padding-block: 120px 80px; color: var(--muted); line-height: 1.7; }
+  .title { margin-bottom: 16px; color: var(--fg); }
+  p { margin-bottom: 16px; }
+  a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+</style>

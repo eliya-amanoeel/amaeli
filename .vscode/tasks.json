@@ -5,6 +5,7 @@
       "label": "Launch Dev Server",
       "type": "npm",
       "script": "dev",
+      "path": "site",
       "isBackground": true,
       "problemMatcher": [],
       "group": {
