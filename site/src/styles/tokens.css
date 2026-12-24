@@ -1,0 +1,52 @@
+/* The site's colours, light and dark. `dark` is set on <html> by scripts/theme.js and the light bulb. Text has a
+   contrast of at least 4.5 (WCAG AA) on --bg, --card-hover and --tag-bg. --subtle and --index are only for
+   decoration. */
+:root {
+  --font-text: Inter, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --bg: #F8F7F4;
+  --fg: #1A1917;
+  --muted: #6A6865;
+  --subtle: #A8A5A1;
+  --index: #C0BDB9;
+  --accent: #27785F;
+  --blue: #2369AA;
+  --card-hover: #EEECE8;
+  --border: #E0DDD8;
+  --border-strong: #D0CCC6;
+  --tag-bg: #DFF1EC;
+  --bar: rgba(248, 247, 244, 0.85); /* the header when scrolled, and the footer */
+}
+
+:root.dark {
+  --bg: #0E0F11;
+  --fg: #F0EDE8;
+  --muted: #9E9B97;
+  --subtle: #52504D;
+  --index: #3A3C40;
+  --accent: #6EBF9E;
+  --blue: #5B9BD5;
+  --card-hover: #1C1E21;
+  --border: #1F2124;
+  --border-strong: #2A2C30;
+  --tag-bg: #1A2C3D;
+  --bar: rgba(14, 15, 17, 0.85);
+}
+
+/* On paper always light. */
+@media print {
+  :root,
+  :root.dark {
+    --bg: #F8F7F4;
+    --fg: #1A1917;
+    --muted: #5A5855;
+    --subtle: #7A7773;
+    --accent: #2A7A5A;
+    --blue: #1A5C9E;
+    --card-hover: transparent;
+    --border: #E0DDD8;
+    --border-strong: #D0CCC6;
+    --tag-bg: #E8F4EE;
+  }
+}

@@ -1,7 +1,6 @@
-# amaeli: static Vite build, one page, no client-side routing.
+# amaeli: the static Astro build.
 # Plain HTTP on :80; HTTPS is edge's job (homelab ADR 0008).
-# Installed as /etc/caddy/Caddyfile in the amaeli LXC container.
-# Headers and caching translated from the site's IIS web.config.
+# Installed as /etc/caddy/Caddyfile in the amaeli LXC container (README.md in this folder).
 :80 {
 	root * /var/www/amaeli
 	encode zstd gzip
@@ -10,11 +9,30 @@
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "SAMEORIGIN"
 		Referrer-Policy "strict-origin-when-cross-origin"
+		# What a page may load: the site's own files and nothing else. The site's tests load every page under this
+		# rule (site/tests/pages.spec.ts).
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'"
 	}
 
-	# Vite puts a content hash in these filenames, so they can be cached forever.
-	@immutable path /assets/* /fonts/*
+	# Astro puts a content hash in these filenames, so they can be cached forever.
+	@immutable path /_astro/*
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 
-	file_server
+	handle {
+		file_server
+	}
+
+	# An address that does not exist shows a 404 page: the Swedish one under /sv/, the English one everywhere else. No
+	# browser keeps it for a year, also not under /_astro/.
+	handle_errors 404 {
+		header -Cache-Control
+		handle /sv/* {
+			rewrite * /sv/404/index.html
+			file_server
+		}
+		handle {
+			rewrite * /404.html
+			file_server
+		}
+	}
 }

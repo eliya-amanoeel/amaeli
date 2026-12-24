@@ -1,0 +1,17 @@
+---
+// [ sv ] or [ en ]: the link to the same page in the other language. Screen readers hear "sv, på svenska": the name
+// starts with the letters that show, so that voice control finds the link by them.
+import type { Lang } from '../lib/links';
+
+interface Props {
+  lang: Lang;
+  otherHref: string;
+  otherName: string;
+}
+
+const { lang, otherHref, otherName } = Astro.props;
+const other: Lang = lang === 'en' ? 'sv' : 'en';
+---
+<a class="control language" href={otherHref} hreflang={other} lang={other} aria-label={`${other}, ${otherName}`}>
+  [ {other} ]
+</a>

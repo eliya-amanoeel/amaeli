@@ -3,6 +3,11 @@ node_modules/
 
 # Build output
 dist/
+.astro/
+
+# Page tests
+test-results/
+playwright-report/
 
 # Local env files
 .env

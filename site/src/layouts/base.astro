@@ -1,0 +1,67 @@
+---
+// Every page: <head> (title, description, the link preview and what search engines are told), the theme, the fonts, the
+// header, the menus and the footer.
+import type { CollectionEntry } from 'astro:content';
+import monoFont from '../assets/fonts/jetbrains-mono-latin.woff2?url';
+import textFont from '../assets/fonts/inter-latin.woff2?url';
+import Footer from '../components/footer.astro';
+import Header from '../components/header.astro';
+import PhoneMenu from '../components/phone-menu.astro';
+import SideMenu from '../components/side-menu.astro';
+import { offeredToSearch, type Lang } from '../lib/links';
+import themeScript from '../scripts/theme.js?url';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  lang: Lang;
+  page: CollectionEntry<'pages'>['data'];
+  site: CollectionEntry<'site'>['data'];
+  details: CollectionEntry<'details'>['data'];
+  otherHref: string;
+}
+
+const { lang, page, site, details, otherHref } = Astro.props;
+const isHome = page.template === 'home';
+
+// A page search engines are offered names itself and its page in the other language, with the English one for readers
+// of neither. The 404 page has no address of its own: it shows at whichever address does not exist.
+const address = offeredToSearch(page.template) ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const other = new URL(otherHref, Astro.site).href;
+const languages = address && (lang === 'en' ? { en: address, sv: other } : { en: other, sv: address });
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    {address ? <link rel="canonical" href={address} /> : <meta name="robots" content="noindex" />}
+    {languages && <link rel="alternate" hreflang="sv" href={languages.sv} />}
+    {languages && <link rel="alternate" hreflang="en" href={languages.en} />}
+    {languages && <link rel="alternate" hreflang="x-default" href={languages.en} />}
+    <meta property="og:type" content="website" />
+    {address && <meta property="og:url" content={address} />}
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:image" content={new URL('/og-image.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline src={themeScript}></script>
+  </head>
+  <body>
+    <Header lang={lang} site={site} otherHref={otherHref} isHome={isHome} />
+    {isHome && <SideMenu site={site} />}
+    <main class:list={{ home: isHome }}>
+      <slot />
+    </main>
+    <Footer lang={lang} site={site} details={details} />
+    {isHome && <PhoneMenu site={site} />}
+  </body>
+</html>

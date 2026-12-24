@@ -1,7 +1,9 @@
 # amaeli on Proxmox (LXC)
 
 Set up with the homelab runbook `add-a-site.md`, hostname `amaeli`. Nothing on
-top of it: a static Vite build with no client-side routing, so no `try_files`.
+top of it: a static Astro build with no client-side routing, so no `try_files`.
+Its `Caddyfile` has the site's own `Content-Security-Policy` and shows its 404
+pages, one per language.
 
 | File here | Goes to |
 |---|---|

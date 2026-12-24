@@ -1,0 +1,19 @@
+---
+// Builds every page in both languages from src/content/pages/: en/privacy.md becomes /privacy/, sv/integritet.md
+// becomes /sv/integritet/. Only en/404.md has a route of its own, 404.astro.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Page from '../layouts/page.astro';
+import { NOT_FOUND, routeOf } from '../lib/links';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', ({ id }) => id !== NOT_FOUND);
+  return pages.map((page) => ({ params: { path: routeOf(page.id) }, props: { page } }));
+}
+
+interface Props {
+  page: CollectionEntry<'pages'>;
+}
+
+const { page } = Astro.props;
+---
+<Page page={page} />

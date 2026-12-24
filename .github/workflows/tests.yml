@@ -1,6 +1,6 @@
-# Checks that the site builds, on every push to main and every pull request. The page tests come with the move to Astro
-# (plan.md, step 4). Dependabot's pull requests live on branches of their own, so only main's pushes are taken, or they
-# would be checked twice.
+# The page tests, in Chromium, WebKit and Firefox at desktop and phone width. They run on every push to main and every
+# pull request, and Build & Deploy (deploy.yml) runs them before it builds. Dependabot's pull requests live on branches
+# of their own, so only main's pushes are taken, or they would be tested twice.
 # Only on GitHub's own machines: the repo is public, so a pull request must never reach the self-hosted runner.
 name: Tests
 
@@ -8,6 +8,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -15,11 +16,16 @@ permissions:
 jobs:
   site:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: site/.nvmrc
           cache: npm
+          cache-dependency-path: site/package-lock.json
       - run: npm ci
-      - run: npm run build
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - run: npm test

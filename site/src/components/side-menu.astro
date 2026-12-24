@@ -1,0 +1,66 @@
+---
+// The menu at the side of the CV, where there is room for it. It shows which section the visitor is reading.
+import type { CollectionEntry } from 'astro:content';
+import { numberOf, sections } from '../lib/sections';
+
+interface Props {
+  site: CollectionEntry<'site'>['data'];
+}
+
+const { menu } = Astro.props.site;
+---
+<nav class="side-menu no-print" aria-label={menu.side}>
+  <span class="index" aria-hidden="true">// index</span>
+  {sections.map((section, i) => (
+    <a href={`#${section}`} aria-current={i === 0 ? 'location' : undefined}>
+      <span class="number" aria-hidden="true">{numberOf(section)}</span>{menu.sections[section]}
+    </a>
+  ))}
+</nav>
+
+<script>
+  // The current section is the one a bit above the middle of the screen, and the language link leads to the same one.
+  const links = document.querySelectorAll<HTMLAnchorElement>('.side-menu a');
+  const language = document.querySelector<HTMLAnchorElement>('.language')!;
+  const spot = new IntersectionObserver((entries) => {
+    const section = entries.filter((entry) => entry.isIntersecting).pop()?.target;
+    if (!section) return;
+    for (const link of links) {
+      if (link.hash === `#${section.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    language.hash = section.id === 'hero' ? '' : section.id;
+  }, { rootMargin: '-20% 0px -60% 0px' });
+  for (const section of document.querySelectorAll('main > section')) spot.observe(section);
+</script>
+
+<style>
+  .side-menu {
+    position: fixed;
+    right: 32px;
+    top: 50%;
+    z-index: 40;
+    transform: translateY(-50%);
+    display: none;
+    flex-direction: column;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  @media (min-width: 1080px) { .side-menu { display: flex; } }
+
+  .index { margin-bottom: 12px; color: var(--index); font-size: 10px; letter-spacing: 0.05em; }
+
+  a {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 0;
+    color: var(--muted);
+    transition: color 150ms ease;
+  }
+  a:hover, a[aria-current] { color: var(--fg); }
+
+  .number { min-width: 16px; color: var(--subtle); font-size: 10px; transition: color 150ms ease; }
+  [aria-current] .number { color: var(--accent); }
+</style>

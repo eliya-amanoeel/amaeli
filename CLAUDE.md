@@ -46,7 +46,7 @@ is found, run the tests again and report:
 
 - Meet WCAG 2.2 AA: contrast, keyboard use, alt text, and works well on mobile.
 - Check the pages in a headless browser before calling them done: desktop and mobile, light and dark, both languages,
-  and print.
+  and print. Run `npm test` in `site/` after a change to the site or the `Caddyfile`.
 - Report plainly what was checked and what was not.
 
 ## Git and the server

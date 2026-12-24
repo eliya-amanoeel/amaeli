@@ -1,0 +1,353 @@
+---
+// The CV: its sections, in the order of lib/sections.ts.
+import type { CollectionEntry } from 'astro:content';
+import photo from '../assets/eliya.webp';
+import Project from '../components/project.astro';
+import SectionLabel from '../components/section-label.astro';
+import Tags from '../components/tags.astro';
+import { withTexts } from '../lib/entries';
+import type { PageData } from '../lib/pages';
+
+interface Props {
+  page: PageData<'home'>;
+  details: CollectionEntry<'details'>['data'];
+}
+
+const { page, details } = Astro.props;
+const { hero, source, work, howIWork, experience, projects } = page;
+const { education, employment, languages, skills, about, contact } = page;
+
+const contacts = [
+  { label: contact.email, href: `mailto:${details.email}`, text: details.email },
+  { label: contact.phone, href: `tel:${details.phone.replace(/[^+\d]/g, '')}`, text: details.phone },
+];
+const profiles = details.profiles.map(({ name, url }) => (
+  { label: name, href: url, text: url.replace(/^https:\/\/(www\.)?|\/$/g, '') }
+));
+---
+<section id="hero" class="wrap">
+  <h1 class="title"><span class="name">{details.name}</span><span class="cursor" aria-hidden="true">_</span></h1>
+  <p class="text subtitle">{hero.subtitle}</p>
+  <Tags tags={details.keySkills} />
+  <div class="intro">
+    {hero.texts.map((text) => <p class="text">{text}</p>)}
+  </div>
+  <div class="scroll no-print">
+    <p>{hero.scroll}</p>
+    <p class="arrow" aria-hidden="true">↓</p>
+  </div>
+</section>
+
+<section id="work" class="wrap fade">
+  <SectionLabel section="work" label={work.label} />
+  <div>
+    {withTexts(details.work, work.entries, 'work').map(({ fact, text }) => (
+      <Project id={`work-${fact.id}`} project={fact} text={text.text} source={source}>
+        <h3 class="heading">{fact.name}</h3>
+        <p class="role">{text.period} · {text.role}</p>
+      </Project>
+    ))}
+  </div>
+</section>
+
+<section id="how-i-work" class="wrap fade">
+  <SectionLabel section="how-i-work" label={howIWork.label} />
+  <div class="points">
+    {howIWork.points.map(({ title, text }) => (
+      <div class="keep">
+        <h3>{title}</h3>
+        <p class="text">{text}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section id="experience" class="wrap fade">
+  <SectionLabel section="experience" label={experience.label} />
+  <div class="timeline">
+    {withTexts(details.experience, experience.entries, 'experience').map(({ fact, text }) => (
+      <div class="keep">
+        <p class="period">{text.period}</p>
+        <h3>{fact.name}</h3>
+        <p class="position">{text.role}</p>
+        <p class="description">{text.text}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section id="projects" class="wrap fade">
+  <SectionLabel section="projects" label={projects.label} />
+  <div>
+    {withTexts(details.projects, projects.entries, 'projects').map(({ fact, text }) => (
+      <Project project={fact} text={text.text} source={source}>
+        <div class="named">
+          <h3 class="heading">{fact.name}</h3>
+          <span class="status">{text.status}</span>
+        </div>
+        <p class="ownership">{text.ownership}</p>
+      </Project>
+    ))}
+  </div>
+</section>
+
+<section id="education" class="wrap fade">
+  <SectionLabel section="education" label={education.label} />
+  <div class="groups">
+    <div>
+      <p class="when">{education.period}</p>
+      <h3>{education.programme}</h3>
+      <p>{details.school}</p>
+    </div>
+    <div>
+      <h3 class="when certificates">{education.certificates}</h3>
+      {details.certificates.map((certificate) => <p class="certificate">{certificate}</p>)}
+    </div>
+  </div>
+</section>
+
+<section id="employment" class="wrap fade">
+  <SectionLabel section="employment" label={employment.label} />
+  <dl class="rows">
+    {withTexts(details.employment, employment.periods, 'employment').map(({ fact, text }) => (
+      <div><dt>{fact.name}</dt><dd>{text}</dd></div>
+    ))}
+  </dl>
+</section>
+
+<section id="languages" class="wrap fade">
+  <SectionLabel section="languages" label={languages.label} />
+  <dl class="rows">
+    {languages.entries.map(({ name, level }) => <div><dt>{name}</dt><dd>{level}</dd></div>)}
+  </dl>
+</section>
+
+<section id="skills" class="wrap fade">
+  <SectionLabel section="skills" label={skills.label} />
+  <div class="groups">
+    {withTexts(details.skills, skills.groups, 'skills').map(({ fact, text }) => (
+      <div>
+        <h3>{text}</h3>
+        <Tags tags={fact.tags} />
+      </div>
+    ))}
+  </div>
+</section>
+
+<section id="about" class="wrap fade">
+  <SectionLabel section="about" label={about.label} />
+  <div class="keep">
+    {about.texts.map((text) => <p class="text">{text}</p>)}
+  </div>
+</section>
+
+<section id="contact" class="wrap fade">
+  <SectionLabel section="contact" label={contact.label} />
+  <div class="person">
+    {/* The file is already small, so it is sent as it is. */}
+    <img src={photo.src} alt={details.name} width="72" height="72" loading="lazy" />
+    <div>
+      <p class="who">{details.name}</p>
+      <p class="job">{contact.title}</p>
+    </div>
+  </div>
+  <dl class="contacts">
+    {contacts.map(({ label, href, text }) => <div><dt>{label}</dt><dd><a href={href}>{text}</a></dd></div>)}
+    {profiles.map(({ label, href, text }) => (
+      <div><dt>{label}</dt><dd><a href={href} target="_blank" rel="noopener noreferrer">{text}</a></dd></div>
+    ))}
+  </dl>
+</section>
+
+<script>
+  // The name is typed out, unless the visitor has asked for less movement.
+  const name = document.querySelector<HTMLElement>('.name')!;
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const letters = name.textContent!;
+    let shown = 0;
+    name.textContent = '';
+    name.classList.add('typing');
+    const typing = setInterval(() => {
+      name.textContent = letters.slice(0, ++shown);
+      if (shown < letters.length) return;
+      clearInterval(typing);
+      name.classList.replace('typing', 'typed');
+    }, 80);
+  }
+
+  // A section fades in when it comes up from the bottom of the screen.
+  const fade = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('shown');
+      fade.unobserve(target);
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const section of document.querySelectorAll('.fade')) fade.observe(section);
+
+  // A greeting for whoever opens the console.
+  const mono = "font-family: 'JetBrains Mono', monospace; font-weight: 500;";
+  console.log(
+    "%cHello, curious one.\n%c>_ You're nosing around in the right places.\n%c   — Eliya",
+    `color: #F0EDE8; font-size: 14px; ${mono}`,
+    `color: #6EBF9E; font-size: 14px; ${mono}`,
+    "color: #5B9BD5; font-size: 13px; font-family: 'JetBrains Mono', monospace;",
+  );
+</script>
+
+<style>
+  section { padding-bottom: 64px; }
+  .text { color: var(--muted); line-height: 1.7; }
+  h3 { font-weight: 500; }
+
+  /* The space after the last section lets it reach the top of the screen. */
+  :global(main.home) { padding-bottom: calc(100vh - 480px); }
+
+  /* The top. */
+  #hero { padding-top: 120px; }
+  .cursor { color: var(--accent); animation: blink 1s step-end infinite; }
+  .typing + .cursor { animation: none; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .subtitle { margin: 16px 0 24px; }
+  .intro { max-width: 560px; margin-top: 40px; display: grid; gap: 20px; }
+  .scroll {
+    margin-top: 60px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.06em;
+  }
+  .arrow {
+    margin-top: 4px;
+    color: var(--subtle);
+    font-family: var(--font-text);
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: normal;
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { transform: translateY(4px); } }
+
+  /* Selected work and personal projects: what stands over the text. The rest is in project.astro. */
+  .heading { font-size: 22px; line-height: 1.3; }
+  .role { margin: 8px 0 16px; color: var(--muted); font-family: var(--font-mono); font-size: 13px; }
+  .named { display: flex; align-items: baseline; gap: 12px; }
+  .status { color: var(--accent); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; }
+  .ownership {
+    margin: 4px 0 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Approach. */
+  .points { display: grid; gap: 40px; }
+  .points h3 {
+    margin-bottom: 8px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Experience: a line with a dot for every assignment. */
+  .timeline { display: grid; gap: 32px; padding-left: 24px; border-left: 1px solid var(--border-strong); }
+  .timeline > div { position: relative; }
+  .timeline > div::before {
+    content: '';
+    position: absolute;
+    left: -29px;
+    top: 6px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--border-strong);
+  }
+  .period {
+    margin-bottom: 4px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    break-after: avoid;
+  }
+  .timeline h3 { font-size: 14px; }
+  .position, .description { color: var(--muted); font-size: 13px; }
+  .position { padding-top: 2px; line-height: 22px; }
+  .description { margin-top: 6px; line-height: 1.6; }
+
+  /* Education and skills: groups under small headings. */
+  .groups { display: grid; gap: 28px; color: var(--muted); font-size: 13px; }
+  .when {
+    margin-bottom: 8px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+  #education h3:not(.when) { margin-bottom: 2px; color: var(--fg); font-size: 14px; line-height: 1.4; }
+  .certificates { margin-bottom: 12px; }
+  .certificate + .certificate { margin-top: 8px; }
+  #skills h3 { margin-bottom: 12px; font-family: var(--font-mono); font-weight: 400; letter-spacing: 0.05em; }
+
+  /* Employment and languages: a name and what goes with it. */
+  .rows { display: grid; gap: 16px; }
+  .rows > div { display: flex; align-items: baseline; gap: 16px; }
+  .rows dt { min-width: 96px; font-size: 15px; font-weight: 500; }
+  .rows dd { color: var(--muted); font-size: 14px; }
+  #employment dt { min-width: 160px; }
+  #employment dd { font-family: var(--font-mono); font-size: 13px; }
+
+  .keep { break-inside: avoid; }
+  #about .keep { display: grid; gap: 20px; max-width: 600px; }
+
+  /* Contact. */
+  #contact { padding-bottom: 80px; }
+  .person { display: flex; align-items: center; gap: 24px; margin-bottom: 32px; }
+  .person img {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: 4px;
+    object-fit: cover;
+    object-position: 50% 15%;
+    filter: grayscale(20%);
+  }
+  .who { font-weight: 500; line-height: 1.4; }
+  .job { margin-top: 4px; color: var(--muted); font-family: var(--font-mono); font-size: 13px; line-height: 1.4; }
+  .contacts { border-top: 1px solid var(--border); }
+  .contacts > div {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .contacts dt {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .contacts a { display: block; color: var(--muted); overflow-wrap: anywhere; transition: color 150ms ease; }
+  .contacts a:hover { color: var(--fg); }
+
+  /* What waits to be typed or to fade in is only hidden on a screen, when the scripts run and the visitor has not asked
+     for less movement. It is the content that moves, not the section, so that a menu link finds the right place. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :global(.js) .name:not(.typing, .typed) { display: none; }
+    :global(.js) .fade > :global(*) { transition: opacity 0.6s ease, transform 0.6s ease; }
+    :global(.js) .fade:not(.shown) > :global(*) { opacity: 0; transform: translateY(24px); }
+  }
+
+  @media print {
+    :global(main.home) { padding-bottom: 0; }
+    section:not(#hero) { max-width: 784px; padding-inline: 32px; }
+  }
+</style>

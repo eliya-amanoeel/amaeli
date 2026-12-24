@@ -1,8 +1,9 @@
 # amaeli: plan
 
 **Status (2026-12-24):** step 1 is done. The simple privacy page from step 2 is live since 2026-12-24, and the homelab
-repo is to be told. Step 3 is built, apart from the settings on GitHub, which come after the push. Each step waits for
-Eliya's go. The findings describe amaeli as it was before the work.
+repo is to be told. Step 3 is done. Step 4, the move to Astro, is done on the branch `astro` and approved by Eliya. In
+step 5 the housekeeping is done, and the pull request and the merge are next. Each step waits for Eliya's go. The
+findings describe amaeli as it was before the work.
 
 amaeli gets what voltio and solidev already have: a privacy text, Dependabot, tests, a move to Astro, a clean structure
 and housekeeping. The findings come from comparing the three repos and asking the live site for its headers on
@@ -73,7 +74,8 @@ Read from the code, not tested:
 
 ## How
 
-- **A move, not a redesign.** Same look and same text. Eliya is asked before either changes.
+- **A move, not a redesign.** Same look and same text, apart from what is listed here. Eliya is asked before either
+  changes.
 - **Must survive:** the light bulb that switches theme, the typing effect at the top, the side menu, the phone menu,
   sections fading in, the print stylesheet and the greeting in the console.
 - **voltio and solidev first.** Where they differ:
@@ -82,6 +84,14 @@ Read from the code, not tested:
     English title and description. The browser's language no longer decides: a Swedish visitor who opens `/` gets
     English, with the link to Swedish at the top.
   - The `Content-Security-Policy` is voltio's, the stricter one, so the inline styles move to CSS files.
+- **Three colours change** (Eliya, 2026-12-24), so that text has a contrast of at least 4.5. Nothing else does:
+  - The green in light mode: `#27785F` instead of `#2E8B6E`.
+  - The descriptions under Experience and the word "scroll": the grey of the other text (`--app-muted`) instead of the
+    palest one, in both modes and in print.
+  - The blue of project links when pointed at, in light mode: `#2369AA` instead of `#2D7BC4`.
+  - The pale decoration stays: `>_`, the arrow, "// index" and the numbers in the menus.
+- **One change in the CV text** (Eliya, 2026-12-24): the tags on voltioel.se become Astro, Figma, GitHub Copilot and
+  Claude Code, instead of React, Figma and GitHub Copilot.
 - **On a branch** (`astro`), so that main can be deployed at any time.
 - **JavaScript only where it is needed.** The text shows without it.
 
@@ -118,44 +128,44 @@ current `Caddyfile` serves it as it is, tried in Docker.
       Until the page tests exist it only builds the site
 - [x] `dependabot.yml` for GitHub Actions. The weekly npm updates start with Astro, so that no pull requests come for
       packages that are about to go
-- [ ] After the push, by Eliya: alerts and security updates switched on in the repo's settings on GitHub
+- [x] Alerts and security updates switched on in the repo's settings on GitHub (2026-12-24)
 
 ### 4. The move to Astro, with its tests
 
 Before the branch:
 
-- [ ] The colours decided (see "Open decisions")
-- [ ] "Before" screenshots: desktop and phone, light and dark, both languages, and print
+- [x] The colours decided (Eliya, 2026-12-24), see "How"
+- [x] "Before" screenshots: desktop and phone, light and dark, both languages, and print
 
 The site, in `site/` from the start:
 
-- [ ] The Astro project, with the layout, the menus, the footer, the fonts and the styles in CSS files
-- [ ] The page in both languages, with links between them for search engines
-- [ ] Everything under "Must survive"
-- [ ] The language is no longer saved: the address says it. The privacy text's sentence about saved choices changes with
+- [x] The Astro project, with the layout, the menus, the footer, the fonts and the styles in CSS files
+- [x] The page in both languages, with links between them for search engines
+- [x] Everything under "Must survive"
+- [x] The language is no longer saved: the address says it. The privacy text's sentence about saved choices changes with
       it, in both languages, and so does its date
-- [ ] The privacy pages from step 2, at the same addresses, and a 404 page in both languages
-- [ ] The sitemap and `robots.txt` made by the build
-- [ ] The accessibility findings
-- [ ] React, react-spring and Tailwind gone, and the unused files with them
+- [x] The privacy pages from step 2, at the same addresses, and a 404 page in both languages
+- [x] The sitemap and `robots.txt` made by the build
+- [x] The accessibility findings
+- [x] React, react-spring and Tailwind gone, and the unused files with them
 
 Tests and server, built along with the pages:
 
-- [ ] Page tests as in voltio, in Chromium, WebKit and Firefox, desktop and phone: accessibility (axe), broken links,
+- [x] Page tests as in voltio, in Chromium, WebKit and Firefox, desktop and phone: accessibility (axe), broken links,
       requests to other companies, cookies, sideways scrolling, titles and language links
-- [ ] Tests for the light bulb, the phone menu, what is saved in the browser, and the text without JavaScript
-- [ ] `deploy/Caddyfile`: the `Content-Security-Policy`, a year's cache only for files with a hash, and the 404 pages,
+- [x] Tests for the light bulb, the phone menu, what is saved in the browser, and the text without JavaScript
+- [x] `deploy/Caddyfile`: the `Content-Security-Policy`, a year's cache only for files with a hash, and the 404 pages,
       which no browser keeps for a year
-- [ ] `tests.yml` runs the page tests, and Build & Deploy runs them before it builds
-- [ ] `dependabot.yml` gets npm, in `site/`
+- [x] `tests.yml` runs the page tests, and Build & Deploy runs them before it builds
+- [x] `dependabot.yml` gets npm, in `site/`
 
 Eliya looks at it:
 
-- [ ] Every page compared with the "before" screenshots, and the site in a local preview
+- [x] Every page compared with the "before" screenshots, and the site in a local preview
 
 ### 5. Housekeeping and merge
 
-- [ ] Housekeeping, as in `CLAUDE.md`
+- [x] Housekeeping, as in `CLAUDE.md`
 - [ ] The pull request, and the merge
 
 ### 6. The deploy
@@ -176,10 +186,6 @@ The new site and the new `Caddyfile` go live together.
 
 ### Any time
 
+- [ ] Dependabot's alerts for `domutils` and `css-what`, which come once Astro is on main: both belong to Astro's build
+      tool, reach no visitor, and wait for an Astro version with a fix. voltio and solidev have the same
 - [ ] CAA record for amaeli.se at one.com, so that only Let's Encrypt may issue certificates for it, as for the others
-
-## Open decisions
-
-- **Colours:** which colours replace the green and the pale grey that have too little contrast? A proposal is shown
-  before anything is built.
-- **The CV text:** should the tag "React" on voltioel.se become "Astro"?

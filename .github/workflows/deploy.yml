@@ -1,3 +1,5 @@
+# Deploys to the amaeli container on Proxmox, by hand only. The tests run first: if one fails, nothing is built or
+# copied.
 name: Build & Deploy
 
 on:
@@ -13,43 +15,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Build on a clean, disposable GitHub-hosted machine. npm install scripts
-  # never run on our own servers (ADR 0008 in the homelab repo).
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  # Build on a clean, disposable GitHub-hosted machine. npm install scripts never run on our own servers (homelab
+  # ADR 0008).
   build:
+    needs: tests
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version-file: '.nvmrc'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Upload build
-        uses: actions/upload-artifact@v7
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+      - uses: actions/upload-artifact@v7
         with:
-          name: dist
-          path: dist/
+          name: site
+          path: site/dist/
           retention-days: 7
 
-  # Proxmox: the amaeli LXC container. Only copies files — no Node, no npm.
+  # The amaeli container. Only copies files: no Node, no npm.
   deploy-linux:
     needs: build
     runs-on: [self-hosted, linux]
     steps:
-      - name: Download build
-        uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v8
         with:
-          name: dist
-          path: dist
-
-      - name: Deploy to /var/www/amaeli
-        run: rsync -a --delete dist/ /var/www/amaeli/
+          name: site
+          path: build
+      - run: rsync -a --delete build/ /var/www/amaeli/
