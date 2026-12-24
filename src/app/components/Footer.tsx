@@ -1,4 +1,10 @@
+import { useT } from "../../context/LanguageContext";
+
+const privacyPage = { en: "/privacy/", sv: "/sv/integritet/" };
+
 export function Footer() {
+  const { lang, t } = useT();
+
   return (
     <footer
       className="no-print"
@@ -27,7 +33,15 @@ export function Footer() {
           color: "var(--app-muted)",
         }}
       >
-        © {new Date().getFullYear()} Eliya Amanoeel
+        © {new Date().getFullYear()} Eliya Amanoeel ·{" "}
+        <a
+          href={privacyPage[lang]}
+          style={{ display: "inline-block", padding: "6px 0", color: "inherit", textDecoration: "none", transition: "color 150ms ease" }}
+          onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--app-fg)")}
+          onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "inherit")}
+        >
+          {t.footer.privacy}
+        </a>
       </span>
     </footer>
   );

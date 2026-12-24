@@ -2,14 +2,14 @@
 
 Source code for [amaeli.se](https://amaeli.se), the personal CV site of Eliya Amanoeel, a senior full-stack .NET developer based in Stockholm.
 
-It is a single-page React application, built with Vite and served as static files.
+It is a single-page React application with a privacy page in plain HTML, built with Vite and served as static files.
 
 ## Features
 
-- **English and Swedish.** The language follows the browser on the first visit and is remembered after that.
+- **English and Swedish.** The language follows the browser until the visitor switches it, and that choice is remembered.
 - **Light and dark themes**, switched with an animated light bulb.
 - **Print-ready.** A dedicated print stylesheet turns the page into a clean, light CV.
-- **No tracking.** No analytics, no cookies and no third-party requests; fonts are self-hosted.
+- **Privacy.** No cookies, no tracking scripts and no third-party requests; fonts are self-hosted. Visits are counted from the server's own log, with shortened IP addresses, and deleted within 90 days. The [privacy page](https://amaeli.se/privacy/) has the details.
 
 ## Tech stack
 
@@ -33,6 +33,8 @@ src/
   i18n/             all page text: en.ts, sv.ts and the shared types.ts
   hooks/            theme and language state
   styles/           Tailwind, theme tokens, fonts and print styles
+privacy/            the privacy page in English
+sv/integritet/      the privacy page in Swedish
 public/             fonts, favicon, Open Graph image, robots.txt, sitemap
 deploy/             web server configuration
 ```

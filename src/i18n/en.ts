@@ -191,4 +191,7 @@ export const en: Translations = {
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
   },
+  footer: {
+    privacy: "Privacy",
+  },
 };

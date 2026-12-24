@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { en } from "../i18n/en";
 import { sv } from "../i18n/sv";
 import type { Translations } from "../i18n/types";
@@ -14,11 +14,12 @@ export function useLanguage() {
     return navigator.language.startsWith("sv") ? "sv" : "en";
   });
 
-  useEffect(() => {
-    localStorage.setItem("lang", lang);
-  }, [lang]);
-
-  const toggleLanguage = () => setLang((l) => (l === "en" ? "sv" : "en"));
+  // Saved only when the visitor switches, as the privacy page says.
+  const toggleLanguage = () => {
+    const next = lang === "en" ? "sv" : "en";
+    localStorage.setItem("lang", next);
+    setLang(next);
+  };
 
   return { lang, t: translations[lang], toggleLanguage };
 }

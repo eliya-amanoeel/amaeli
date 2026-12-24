@@ -65,4 +65,7 @@ export type Translations = {
     linkedinLabel: string;
     githubLabel: string;
   };
+  footer: {
+    privacy: string;
+  };
 };

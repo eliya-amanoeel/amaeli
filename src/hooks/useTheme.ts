@@ -14,8 +14,13 @@ export function useTheme() {
     } else {
       root.classList.remove("dark");
     }
-    localStorage.setItem("theme", isDark ? "dark" : "light");
   }, [isDark]);
 
-  return { isDark, toggleTheme: () => setIsDark((d) => !d) };
+  // Saved only when the visitor switches, as the privacy page says.
+  const toggleTheme = () => {
+    localStorage.setItem("theme", isDark ? "light" : "dark");
+    setIsDark(!isDark);
+  };
+
+  return { isDark, toggleTheme };
 }

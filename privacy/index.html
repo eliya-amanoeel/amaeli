@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- What the site really does with visitors' data; the Swedish text is in sv/integritet/index.html. Change both, and their dates, when the log,
+     the statistics, what is saved in the browser, the email provider or how long things are kept changes. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Privacy — Eliya Amanoeel</title>
+    <meta name="description" content="What is logged when you visit this site, what happens when you contact me, how long it is kept and what rights you have. No cookies." />
+    <link rel="canonical" href="https://amaeli.se/privacy/" />
+    <link rel="alternate" hreflang="sv" href="https://amaeli.se/sv/integritet/" />
+    <link rel="alternate" hreflang="en" href="https://amaeli.se/privacy/" />
+    <link rel="alternate" hreflang="x-default" href="https://amaeli.se/privacy/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amaeli.se/privacy/" />
+    <meta property="og:title" content="Privacy — Eliya Amanoeel" />
+    <meta property="og:description" content="What is logged when you visit this site, what happens when you contact me, how long it is kept and what rights you have. No cookies." />
+    <meta property="og:image" content="https://amaeli.se/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/styles/index.css" />
+    <link rel="stylesheet" href="/src/styles/privacy.css" />
+    <!-- The theme, as in index.html: the visitor's own choice, or else the device's. -->
+    <script>
+      (function() {
+        var stored = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="privacy">
+    <header class="privacy-header no-print">
+      <a class="privacy-logo" href="/" aria-label="EA, start page"><span>&gt;_</span> EA</a>
+      <a href="/sv/integritet/" hreflang="sv" lang="sv" aria-label="sv, på svenska">[ sv ]</a>
+    </header>
+    <main>
+      <h1>Privacy</h1>
+      <p><strong>In short:</strong> I collect as little as possible and use no cookies.</p>
+
+      <h2>When you contact me</h2>
+      <p>If you email or call me, I get the details you choose to give. I only use them to reply to you, and for the work if we end up working together. If nothing comes of it, I delete your messages within 12 months. If it leads to work, I keep what the work needs for as long as it needs it.</p>
+
+      <h2>Visitor statistics</h2>
+      <p>My server keeps a log of visits: which page was opened, when, with which browser and which page you came from. The IP address is shortened before it is saved, so it doesn't point to you in particular.</p>
+      <p>From the log I make statistics with Umami, a tool I run myself. It stores the page, the time, the browser, the operating system, the type of device, the page you came from and an estimated country. The country is estimated from the shortened IP address, which is not saved in the statistics. You can't be followed from one day to the next.</p>
+      <p>The log and the statistics are both deleted within 90 days. My backups can hold them for at most four weeks more.</p>
+
+      <h2>Cookies and saved choices</h2>
+      <p>The site uses no cookies and loads nothing from other companies. If you switch language or theme, your choice is saved in your own browser so that the site remembers it. It is never sent to me, and you can delete it in your browser's settings.</p>
+
+      <h2>Where the data is</h2>
+      <p>The site, the log and the statistics are on servers in Sweden that I run myself. My email is with Gmail, and Google may also handle messages outside the EU.</p>
+
+      <h2>Why I may use the data</h2>
+      <p>The General Data Protection Regulation (GDPR) allows it, because I have a legitimate interest in being able to reply to you and in seeing how the site is used. If we work together, I need the details for our agreement.</p>
+
+      <h2>Your rights</h2>
+      <p>You have the right to see, correct or delete your data, to limit how I use it and to object to it. Email me at <a href="mailto:eliya.amanoeel@gmail.com">eliya.amanoeel@gmail.com</a>. If you're not happy with how I handle your data, you can complain to the Swedish Authority for Privacy Protection (IMY).</p>
+
+      <h2>Who is responsible</h2>
+      <p>I am: Eliya Amanoeel, <a href="mailto:eliya.amanoeel@gmail.com">eliya.amanoeel@gmail.com</a>.</p>
+
+      <p class="privacy-updated">Last updated 24 December 2026.</p>
+    </main>
+  </body>
+</html>

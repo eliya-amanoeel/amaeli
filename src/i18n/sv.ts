@@ -163,4 +163,7 @@ export const sv: Translations = {
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
   },
+  footer: {
+    privacy: "Integritet",
+  },
 };
