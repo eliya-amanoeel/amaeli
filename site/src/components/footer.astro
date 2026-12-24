@@ -15,7 +15,8 @@ const link = href(lang, privacy.page);
 ---
 <footer class="footer no-print">
   <span>
-    © {new Date().getFullYear()} {details.name} · <a href={link} aria-current={link === Astro.url.pathname ? 'page' : undefined}>{privacy.label}</a>
+    © {new Date().getFullYear()} {details.name} ·{' '}
+    <a href={link} aria-current={link === Astro.url.pathname ? 'page' : undefined}>{privacy.label}</a>
   </span>
 </footer>
 

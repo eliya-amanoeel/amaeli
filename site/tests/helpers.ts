@@ -64,11 +64,13 @@ export async function axeViolations(page: Page): Promise<string[]> {
     .exclude('.index[aria-hidden]')
     .exclude('.number[aria-hidden]')
     .analyze();
-  return violations.flatMap(({ id, nodes }) => nodes.map(({ target, failureSummary }) => `${id}: ${target} ${failureSummary}`));
+  return violations.flatMap(({ id, nodes }) =>
+    nodes.map(({ target, failureSummary }) => `${id}: ${target} ${failureSummary}`));
 }
 
 /** What the site has saved in the visitor's browser. */
-export const saved = (page: Page): Promise<Record<string, string>> => page.evaluate(() => ({ ...localStorage, ...sessionStorage }));
+export const saved = (page: Page): Promise<Record<string, string>> =>
+  page.evaluate(() => ({ ...localStorage, ...sessionStorage }));
 
 /** The sections of the CV whose content is not fully shown. */
 export const unseenSections = (page: Page): Promise<string[]> =>

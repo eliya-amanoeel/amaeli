@@ -1,9 +1,9 @@
 # amaeli: plan
 
 **Status (2026-12-24):** step 1 is done. The simple privacy page from step 2 is live since 2026-12-24, and the homelab
-repo is to be told. Step 3 is done. Step 4, the move to Astro, is done on the branch `astro` and approved by Eliya.
-Step 5, housekeeping and the merge, is next. Each step waits for Eliya's go. The findings describe amaeli as it was
-before the work.
+repo is to be told. Step 3 is done. Step 4, the move to Astro, is done on the branch `astro` and approved by Eliya. In
+step 5 the housekeeping is done, and the pull request and the merge are next. Each step waits for Eliya's go. The
+findings describe amaeli as it was before the work.
 
 amaeli gets what voltio and solidev already have: a privacy text, Dependabot, tests, a move to Astro, a clean structure
 and housekeeping. The findings come from comparing the three repos and asking the live site for its headers on
@@ -165,7 +165,7 @@ Eliya looks at it:
 
 ### 5. Housekeeping and merge
 
-- [ ] Housekeeping, as in `CLAUDE.md`
+- [x] Housekeeping, as in `CLAUDE.md`
 - [ ] The pull request, and the merge
 
 ### 6. The deploy
@@ -186,4 +186,6 @@ The new site and the new `Caddyfile` go live together.
 
 ### Any time
 
+- [ ] Dependabot's alerts for `domutils` and `css-what`, which come once Astro is on main: both belong to Astro's build
+      tool, reach no visitor, and wait for an Astro version with a fix. voltio and solidev have the same
 - [ ] CAA record for amaeli.se at one.com, so that only Let's Encrypt may issue certificates for it, as for the others

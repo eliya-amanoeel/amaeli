@@ -25,8 +25,8 @@ interface Props {
 const { lang, page, site, details, otherHref } = Astro.props;
 const isHome = page.template === 'home';
 
-// A page search engines are offered names itself and its page in the other language, with the English one for readers of
-// neither. The 404 page has no address of its own: it shows at whichever address does not exist.
+// A page search engines are offered names itself and its page in the other language, with the English one for readers
+// of neither. The 404 page has no address of its own: it shows at whichever address does not exist.
 const address = offeredToSearch(page.template) ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const other = new URL(otherHref, Astro.site).href;
 const languages = address && (lang === 'en' ? { en: address, sv: other } : { en: other, sv: address });

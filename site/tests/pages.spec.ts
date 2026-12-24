@@ -9,7 +9,9 @@ import {
 
 for (const url of builtPages()) {
   test.describe(url, () => {
-    test('requests nothing from another domain, sets no cookies and saves nothing', async ({ page, context, baseURL }) => {
+    test('requests nothing from another domain, and leaves no cookies or saved data', async ({
+      page, context, baseURL,
+    }) => {
       const elsewhere: string[] = [];
       page.on('request', (request) => {
         const target = new URL(request.url());

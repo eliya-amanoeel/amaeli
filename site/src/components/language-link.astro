@@ -12,4 +12,6 @@ interface Props {
 const { lang, otherHref, otherName } = Astro.props;
 const other: Lang = lang === 'en' ? 'sv' : 'en';
 ---
-<a class="control language" href={otherHref} hreflang={other} lang={other} aria-label={`${other}, ${otherName}`}>[ {other} ]</a>
+<a class="control language" href={otherHref} hreflang={other} lang={other} aria-label={`${other}, ${otherName}`}>
+  [ {other} ]
+</a>

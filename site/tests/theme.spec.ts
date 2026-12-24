@@ -5,7 +5,10 @@ import { cvPages, saved } from './helpers';
 
 const bulb = (page: Page) => page.locator('.bulb');
 const isDark = (page: Page) => page.locator('html').evaluate((html) => html.classList.contains('dark'));
-const names = { '/': ['Switch to dark mode', 'Switch to light mode'], '/sv/': ['Byt till mörkt läge', 'Byt till ljust läge'] };
+const names = {
+  '/': ['Switch to dark mode', 'Switch to light mode'],
+  '/sv/': ['Byt till mörkt läge', 'Byt till ljust läge'],
+};
 
 test('the page follows the device until the visitor presses the bulb', async ({ page }) => {
   for (const colorScheme of ['light', 'dark'] as const) {

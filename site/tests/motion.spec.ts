@@ -60,7 +60,7 @@ test.describe('with movement', () => {
     await expect(page.locator('#contact')).toBeInViewport();
   });
 
-  test('on paper everything shows, light and without the menus, also before the visitor has scrolled', async ({ page }) => {
+  test('on paper everything shows, light and without the menus, also before any scrolling', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/');
     await expect(name(page)).toHaveText(NAME);

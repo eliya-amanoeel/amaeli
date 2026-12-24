@@ -1,5 +1,6 @@
-/* The site's colours, light and dark. `dark` is set on <html> by scripts/theme.js and the light bulb. Text has a contrast
-   of at least 4.5 (WCAG AA) on --bg, --card-hover and --tag-bg. --subtle and --index are only for decoration. */
+/* The site's colours, light and dark. `dark` is set on <html> by scripts/theme.js and the light bulb. Text has a
+   contrast of at least 4.5 (WCAG AA) on --bg, --card-hover and --tag-bg. --subtle and --index are only for
+   decoration. */
 :root {
   --font-text: Inter, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;

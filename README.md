@@ -25,7 +25,7 @@ It is a static site: finished HTML pages, built with Astro and served as files. 
 
 ```
 site/             The website (Astro)
-  src/content/    All text: one folder per language under pages/, and what both share in details.yaml
+  src/content/    All text: the pages and the menus in each language, and what both share in details.yaml
   src/            Templates, layouts, components, styles, fonts and the photo
   public/         Files served as they are: favicon and the link preview picture
   tests/          The page tests
