@@ -1,9 +1,9 @@
 # amaeli: plan
 
 **Status (2026-12-24):** step 1 is done. The simple privacy page from step 2 is live since 2026-12-24, and the homelab
-repo is to be told. Step 3 is done. Steps 4 and 5 are done: the move to Astro is on main, but not live yet. Step 6, the
-deploy, is prepared, and waits for Eliya to choose the day. Each step waits for Eliya's go. The findings describe
-amaeli as it was before the work.
+repo is to be told. Step 3 is done. Steps 4 to 7 are done: the new site is live since 2026-12-24, and Google is asked
+to index it in both languages. What is left is under step 2, step 6 and "Any time". Each step waits for Eliya's go. The
+findings describe amaeli as it was before the work.
 
 amaeli gets what voltio and solidev already have: a privacy text, Dependabot, tests, a move to Astro, a clean structure
 and housekeeping. The findings come from comparing the three repos and asking the live site for its headers on
@@ -118,7 +118,7 @@ current `Caddyfile` serves it as it is, tried in Docker.
       language changes with it
 - [x] Build & Deploy started by Eliya, before step 3, and the live site checked (2026-12-24). The pages carry that
       day's date
-- [ ] The homelab repo told that the page is live. If Umami is removed after its month of trial, the sentences about it
+- [x] The homelab repo told that the page is live. If Umami is removed after its month of trial, the sentences about it
       and the country go too
 
 ### 3. Packages and Dependabot
@@ -179,14 +179,14 @@ The new site and the new `Caddyfile` go live together.
 - [x] On the server: the site and the `Caddyfile` backed up, and the new `Caddyfile` validated there
 - [x] `deploy.yml` unpacks each build in an empty folder. Before, files from earlier builds stayed on the server, back
       to IIS's `web.config`
-- [ ] The date on the privacy page is the day of the deploy, in both languages
-- [ ] Build & Deploy started by Eliya, the new `Caddyfile` in place right after, and the live site checked
-- [ ] When the new site has proved itself: the backups on the server and the runner's old `dist` folder removed, and that
-      section of `deploy/README.md`
+- [x] The date on the privacy page is the day of the deploy, in both languages
+- [x] Build & Deploy started by Eliya, the new `Caddyfile` in place right after, and the live site checked (2026-12-24)
+- [ ] When the new site has proved itself: the backups on the server and the runner's old `dist` folder removed, and
+      that section of `deploy/README.md`
 
 ### 7. Search engines
 
-- [ ] Google Search Console: the sitemap sent in, and both languages asked to be indexed
+- [x] Google Search Console: the sitemap sent in, and both languages asked to be indexed (2026-12-24)
 
 ### Any time
 
