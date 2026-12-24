@@ -1,9 +1,9 @@
 # amaeli: plan
 
 **Status (2026-12-24):** step 1 is done. The simple privacy page from step 2 is live since 2026-12-24, and the homelab
-repo is to be told. Step 3 is done. Step 4, the move to Astro, is done on the branch `astro` and approved by Eliya. In
-step 5 the housekeeping is done, and the pull request and the merge are next. Each step waits for Eliya's go. The
-findings describe amaeli as it was before the work.
+repo is to be told. Step 3 is done. Steps 4 and 5 are done: the move to Astro is on main, but not live yet. Step 6, the
+deploy, is prepared, and waits for Eliya to choose the day. Each step waits for Eliya's go. The findings describe
+amaeli as it was before the work.
 
 amaeli gets what voltio and solidev already have: a privacy text, Dependabot, tests, a move to Astro, a clean structure
 and housekeeping. The findings come from comparing the three repos and asking the live site for its headers on
@@ -166,17 +166,18 @@ Eliya looks at it:
 ### 5. Housekeeping and merge
 
 - [x] Housekeeping, as in `CLAUDE.md`
-- [ ] The pull request, and the merge
+- [x] The pull request, and the merge (2026-12-24)
 
 ### 6. The deploy
 
 The new site and the new `Caddyfile` go live together.
 
-- [ ] The real `Caddyfile` run with the built site in Docker: pages, redirects, 404 answers and caching
-- [ ] The old addresses are not used anywhere else, or are kept: `/og-image.png`, `/og-image.svg`, `/favicon.png` and
-      `/fonts/`
-- [ ] The steps and the way back written in `deploy/README.md`
+- [x] The real `Caddyfile` run with the built site in Docker: pages, redirects, 404 answers and caching
+- [x] The old addresses are not used anywhere else, or are kept: the pictures and the icon stay where they were, and
+      only `/fonts/` goes, which only the old pages used. The homelab's visitor statistics know the new addresses
+- [x] The steps and the way back written in `deploy/README.md`, and rehearsed in Docker
 - [ ] On the server: the site and the `Caddyfile` backed up, and the new `Caddyfile` validated there
+- [ ] The date on the privacy page is the day of the deploy, in both languages
 - [ ] Build & Deploy started by Eliya, the new `Caddyfile` in place right after, and the live site checked
 - [ ] When the new site has proved itself: the backups on the server removed, and that section of `deploy/README.md`
 
@@ -188,4 +189,5 @@ The new site and the new `Caddyfile` go live together.
 
 - [ ] Dependabot's alerts for `domutils` and `css-what`, which come once Astro is on main: both belong to Astro's build
       tool, reach no visitor, and wait for an Astro version with a fix. voltio and solidev have the same
-- [ ] CAA record for amaeli.se at one.com, so that only Let's Encrypt may issue certificates for it, as for the others
+- [x] CAA record for amaeli.se at one.com, so that only Let's Encrypt may issue certificates for it, as for the others
+      (2026-12-24)
