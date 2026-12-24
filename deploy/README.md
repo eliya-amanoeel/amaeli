@@ -43,11 +43,14 @@ curl -sI $H/_astro/does-not-exist.js | grep -ic "^cache-control"
 | The rule for what a page may load is there | `1` |
 | A missing file is not kept for a year | `0` |
 
-## Deploying the move to Astro (once, from the Mac, in this repo)
+## Deploying the move to Astro (done 2026-12-24, from the Mac, in this repo)
+
+Not to be run again: step 1 would write over the copy of the old `Caddyfile`, and mix the new site into the copy of the
+old one. The section stays for the way back, at the end.
 
 The new `Caddyfile` stops the old site's styles, and the old one shows the new site without its 404 pages and its rule
-for what a page may load. So the new `Caddyfile` waits on the container, checked, and goes in as soon as the workflow
-is done.
+for what a page may load. So the new `Caddyfile` waited on the container, checked, and went in as soon as the workflow
+was done.
 
 1. Keep what runs today, and put the new `Caddyfile` beside the old:
 
