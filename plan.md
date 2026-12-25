@@ -1,17 +1,10 @@
 # amaeli: plan
 
-**Status (2026-12-24):** the new site is live since 2026-12-24, with everything built so far, and nothing waits for a
+**Status (2026-12-25):** the new site is live since 2026-12-24, with everything built so far, and nothing waits for a
 deploy. Google is asked to index it in both languages.
 
 This file holds only what is open. What was found, decided and done before is in its history in git
 (`git log -p plan.md`).
-
-## When the new site has proved itself
-
-About a week after the deploy, so from 2026-12-31:
-
-- [ ] On the server: the copies in `/root` (the old site and the two Caddyfiles) and the old `dist` in the runner's work
-      folder removed. The section "Deploying the move to Astro" in `deploy/README.md` goes with them
 
 ## After Umami's month of trial
 
