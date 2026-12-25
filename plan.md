@@ -20,6 +20,7 @@ About a week after the deploy, so from 2026-12-31:
 
 ## Any time
 
-- [ ] Dependabot's alerts for `domutils` and `css-what`: both come with Astro's build tool, reach no visitor, and wait
-      for an Astro version that takes the fixed ones. voltio and solidev have the same. Until then Dependabot's own runs
-      for them can fail under Actions
+- [ ] Dependabot's alerts for `domutils` and `css-what`: both come with `svgo`, which Astro's build uses, and reach no
+      visitor. They wait for an `svgo` version that takes the fixed ones (svg/svgo#2357). If that is a 4.x, updating the
+      lockfile is enough; otherwise it takes a new Astro version too. voltio and solidev have the same. Until then
+      Dependabot's own runs for them can fail under Actions
