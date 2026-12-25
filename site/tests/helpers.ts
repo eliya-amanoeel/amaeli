@@ -56,9 +56,20 @@ export async function underServerPolicy(page: Page) {
 export const brokenRules = (page: Page): Promise<string[]> =>
   page.evaluate(() => (window as unknown as { broken: string[] }).broken);
 
-/** What axe finds against WCAG 2.2 AA, in short. "// index" and the numbers in the menus are left out: they are pale
- *  because they only decorate, and screen readers do not hear them. */
+/** What axe finds against WCAG 2.2 AA, in short, with the page at rest: what is fading or changing colour gets to
+ *  finish, and what never ends, such as the logo's glitch, is held at its start. "// index" and the numbers in the menus
+ *  are left out: they are pale because they only decorate, and screen readers do not hear them. */
 export async function axeViolations(page: Page): Promise<string[]> {
+  await page.evaluate(async () => {
+    const running = document.getAnimations().filter((animation) => animation.playState === 'running');
+    const endless = running.filter((animation) => animation.effect?.getComputedTiming().endTime === Infinity);
+    for (const animation of endless) {
+      animation.pause();
+      animation.currentTime = 0;
+    }
+    await Promise.allSettled(running.filter((animation) => !endless.includes(animation))
+      .map((animation) => animation.finished));
+  });
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .exclude('.index[aria-hidden]')
